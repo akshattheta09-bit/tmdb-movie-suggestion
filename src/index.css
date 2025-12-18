@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border: #e2e8f0;
+    --accent: #e2b616;
+  }
+
+  .dark {
+    --background: #0b0f19;
+    --surface: #101726;
+    --text-primary: #e5e7eb;
+    --text-secondary: #94a3b8;
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #e2b616;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    @apply min-h-screen font-body transition-colors duration-300;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px) scale(1.02);
+  @apply shadow-card;
+}
+
+.gradient-overlay {
+  background: radial-gradient(circle at 10% 20%, rgba(226, 182, 22, 0.08), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgba(78, 205, 196, 0.08), transparent 28%);
+}
+
+.dark .gradient-overlay {
+    background: radial-gradient(circle at 10% 20%, rgba(226, 182, 22, 0.08), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgba(78, 205, 196, 0.08), transparent 28%),
+    linear-gradient(135deg, rgba(10, 20, 40, 0.6), rgba(10, 20, 30, 0.4));
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide;
+}
